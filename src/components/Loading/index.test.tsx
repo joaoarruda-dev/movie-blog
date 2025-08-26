@@ -10,7 +10,6 @@ describe('Loading', () => {
   it('should render loading component with title and subtitle', () => {
     render(<Loading {...defaultProps} />);
 
-    // Verificar o título como heading
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Carregando...');
     expect(screen.getByText('Por favor, aguarde')).toBeInTheDocument();
   });
@@ -67,7 +66,6 @@ describe('Loading', () => {
 
     const container = screen.getByRole('status');
     
-    // Verificar se existem elementos com classes de animação
     const spinElements = container.querySelectorAll('.animate-spin');
     expect(spinElements).toHaveLength(1);
 
@@ -83,7 +81,6 @@ describe('Loading', () => {
     
     expect(bounceElements).toHaveLength(3);
     
-    // Verificar delays de animação
     expect(bounceElements[0]).not.toHaveAttribute('style');
     expect(bounceElements[1]).toHaveStyle('animation-delay: 0.1s');
     expect(bounceElements[2]).toHaveStyle('animation-delay: 0.2s');
